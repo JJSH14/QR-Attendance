@@ -1,0 +1,28 @@
+[debug] [2025-12-12T17:16:01.448Z] ----------------------------------------------------------------------
+[debug] [2025-12-12T17:16:01.451Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Hp\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2025-12-12T17:16:01.451Z] CLI Version:   13.0.1
+[debug] [2025-12-12T17:16:01.452Z] Platform:      win32
+[debug] [2025-12-12T17:16:01.452Z] Node Version:  v22.17.1
+[debug] [2025-12-12T17:16:01.452Z] Time:          Fri Dec 12 2025 19:16:01 GMT+0200 (توقيت شرق أوروبا الرسمي)
+[debug] [2025-12-12T17:16:01.452Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-12T17:16:01.456Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2025-12-12T17:16:01.565Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-12T17:16:01.566Z] > authorizing via signed-in user (ghaith.a.hantash@gmail.com)
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\Hp
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[debug] [2025-12-12T17:16:01.986Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2025-12-12T17:16:01.986Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}

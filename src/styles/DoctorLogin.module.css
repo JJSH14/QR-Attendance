@@ -1,0 +1,685 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  position: relative;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+.brandingBackground {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 60px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.brandingText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  opacity: 0.3;
+  user-select: none;
+}
+
+.brandQR {
+  font-size: 72px;
+  font-weight: 900;
+  color: #1a365d;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.brandAttendance {
+  font-size: 64px;
+  font-weight: 800;
+  color: #d4a640;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.brandManagement {
+  font-size: 64px;
+  font-weight: 800;
+  color: #d4a640;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.brandSystem {
+  font-size: 64px;
+  font-weight: 800;
+  color: #d4a640;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.brandingShapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  right: -50px;
+  top: -50px;
+  pointer-events: none;
+}
+
+.brandShape1 {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 3px solid #667eea;
+  border-radius: 50%;
+  opacity: 0.15;
+  top: 5%;
+  right: 25%;
+}
+
+.brandShape2 {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 3px solid #667eea;
+  border-radius: 30px;
+  opacity: 0.12;
+  bottom: 20%;
+  right: 15%;
+  transform: rotate(45deg);
+}
+
+.brandShape3 {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 2.5px solid #667eea;
+  border-radius: 50%;
+  opacity: 0.1;
+  top: 35%;
+  right: 5%;
+}
+
+.topLogo {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 15px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: none;
+}
+
+.topLogo img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.brandingSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  padding: 60px 40px;
+  position: relative;
+  overflow: hidden;
+  display: none;
+}
+
+.brandingSection::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: 15%;
+  width: 100px;
+  height: 100px;
+  border: 3px solid #667eea;
+  border-radius: 20px;
+  opacity: 0.5;
+  transform: rotate(45deg);
+}
+
+.brandingSection::after {
+  content: '';
+  position: absolute;
+  bottom: 20%;
+  left: 10%;
+  width: 80px;
+  height: 80px;
+  border: 3px solid #667eea;
+  border-radius: 16px;
+  opacity: 0.3;
+}
+
+.decorativeIcon {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2.5px solid #667eea;
+  border-radius: 14px;
+  opacity: 0.4;
+}
+
+.brandingContent {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 450px;
+}
+
+.brandingLogo {
+  width: 90px;
+  height: 90px;
+  margin-bottom: 30px;
+  filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.15));
+}
+
+.brandingTitle {
+  font-size: 48px;
+  font-weight: 900;
+  color: #1a202c;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+
+.brandingSubtitle {
+  font-size: 42px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f4b860 0%, #e8a040 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.brandingDescription {
+  font-size: 15px;
+  color: #718096;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 50px 40px;
+  border-radius: 24px;
+  width: 420px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.6s ease-out;
+  text-align: center;
+  max-width: 90%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  display: none;
+}
+
+.formSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  display: none;
+}
+
+.decorativeShapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.shape1 {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 3px solid #667eea;
+  border-radius: 50%;
+  opacity: 0.08;
+  top: 10%;
+  left: 5%;
+}
+
+.shape2 {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 2.5px solid #667eea;
+  border-radius: 30px;
+  opacity: 0.06;
+  bottom: 15%;
+  right: 8%;
+  transform: rotate(-45deg);
+}
+
+.shape3 {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 2.5px solid #667eea;
+  border-radius: 50%;
+  opacity: 0.07;
+  top: 30%;
+  right: 10%;
+}
+
+.shape4 {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 2.5px solid #667eea;
+  border-radius: 25px;
+  opacity: 0.05;
+  bottom: 20%;
+  left: 15%;
+  transform: rotate(30deg);
+}
+
+.shape5 {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 2px solid #667eea;
+  border-radius: 50%;
+  opacity: 0.08;
+  top: 50%;
+  right: 5%;
+}
+
+.shape6 {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border: 2.5px solid #667eea;
+  border-radius: 20px;
+  opacity: 0.06;
+  top: 15%;
+  right: 20%;
+  transform: rotate(45deg);
+}
+
+.shape7 {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 2px solid #667eea;
+  border-radius: 50%;
+  opacity: 0.07;
+  bottom: 30%;
+  right: 30%;
+}
+
+.centerContent {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 480px;
+  width: 100%;
+}
+
+.logoSection {
+  margin-bottom: 30px;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.headerLogo {
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 15px rgba(102, 126, 234, 0.25));
+}
+
+.mainTitle {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a202c;
+  text-align: center;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+  animation: fadeInDown 0.6s ease-out 0.1s backwards;
+}
+
+.mainSubtitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #667eea;
+  text-align: center;
+  margin: 0 0 35px 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: fadeInDown 0.6s ease-out 0.2s backwards;
+}
+
+.formWrapper {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 50px 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  animation: fadeInUp 0.6s ease-out 0.3s backwards;
+}
+
+.formHeading {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a202c;
+  text-align: center;
+  margin: 0 0 30px 0;
+  letter-spacing: -0.3px;
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 380px;
+}
+
+.formHeader {
+  text-align: center;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.formLogo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(102, 126, 234, 0.2));
+}
+
+.formTitle {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a202c;
+  margin-bottom: 8px;
+  display: none;
+}
+
+.formSubtitle {
+  font-size: 14px;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 380px;
+}
+
+.formHeader {
+  text-align: center;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.formLogo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(102, 126, 234, 0.2));
+}
+
+.logoWrapper {
+  display: none;
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.title {
+  color: #1a202c;
+  margin-bottom: 10px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.formTitle {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a202c;
+  margin-bottom: 8px;
+  display: none;
+}
+
+.formSubtitle {
+  font-size: 14px;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.subtitle {
+  color: #718096;
+  font-size: 14px;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form input {
+  padding: 12px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f7fafc;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a202c;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form input::placeholder {
+  color: #cbd5e0;
+}
+
+.form input:focus {
+  border-color: #667eea;
+  outline: none;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.rememberMe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 25px 0;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.rememberMe input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+.rememberMe label {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn {
+  width: 100%;
+  padding: 13px 20px;
+  background: linear-gradient(135deg, #4f7fe4 0%, #667eea 100%);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.link {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.link a {
+  color: #667eea;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.link a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .centerContent {
+    max-width: 100%;
+  }
+
+  .mainTitle {
+    font-size: 28px;
+    margin-bottom: 5px;
+  }
+
+  .mainSubtitle {
+    margin-bottom: 25px;
+    font-size: 14px;
+  }
+
+  .formWrapper {
+    padding: 40px 25px;
+    border-radius: 16px;
+  }
+
+  .formHeading {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+
+  .headerLogo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .form input {
+    font-size: 14px;
+    padding: 11px 12px;
+  }
+
+  .formGroup {
+    margin-bottom: 18px;
+  }
+
+  .btn {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  .shape1, .shape2, .shape3, .shape4, .shape5, .shape6, .shape7 {
+    display: none;
+  }
+}

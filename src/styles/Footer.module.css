@@ -1,0 +1,233 @@
+.footer {
+  background: linear-gradient(135deg, #1a365d 0%, #2c3e7d 50%, #1a365d 100%);
+  color: white;
+  padding: 50px 20px 30px;
+  margin-top: 60px;
+  position: relative;
+  border-top: 4px solid #d4a640;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* Logo Section */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logoGroup {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.logoSquare {
+  width: 60px;
+  height: 60px;
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+.logoImg {
+  height: 48px;
+  width: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.uniLogo {
+  height: 72px;
+  width: 72px;
+}
+
+.universityLogoImg {
+  height: 76px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.brandName {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: #d4a640;
+  letter-spacing: -0.3px;
+}
+
+.tagline {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Section Titles */
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: #d4a640;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Links */
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.links li a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.links li a:hover {
+  color: #d4a640;
+  transform: translateX(4px);
+}
+
+/* Bottom Section */
+.bottom {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 30px 20px 0;
+  border-top: 1px solid rgba(212, 166, 64, 0.2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.copyright {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.credit {
+  font-size: 12px;
+  color: rgba(212, 166, 64, 0.8);
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* Decorative Line */
+.decorativeLine {
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #d4a640 25%, #667eea 50%, #d4a640 75%, transparent 100%);
+  border-radius: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 15px 25px;
+    margin-top: 40px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 10px;
+  }
+
+  .logoGroup {
+    justify-content: flex-start;
+  }
+
+  .bottom {
+    padding: 25px 15px 0;
+  }
+
+  .brandName {
+    font-size: 18px;
+  }
+
+  .sectionTitle {
+    font-size: 14px;
+  }
+
+  .links li a {
+    font-size: 13px;
+  }
+
+  .copyright,
+  .credit {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 30px 12px 20px;
+  }
+
+  .container {
+    gap: 24px;
+  }
+
+  .logoGroup {
+    margin-bottom: 8px;
+  }
+
+  .logoSquare {
+    width: 48px;
+    height: 48px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+
+  .logoImg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .uniLogo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .universityLogoImg {
+    height: 56px;
+  }
+
+  .brandName {
+    font-size: 16px;
+  }
+}
