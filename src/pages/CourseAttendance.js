@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import styles from "../styles/CourseAttendance.module.css";
-import { db } from "../firebase"; 
+import { db, auth } from "../firebase"; 
 import { collection, query, where, onSnapshot, addDoc, deleteDoc, doc, getDocs } from "firebase/firestore";
 import { toast } from "react-toastify";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts';
+import { sendAttendanceNotification, isEmailServiceConfigured, initializeEmailJS } from "../utils/emailService";
 
 function CourseAttendance() {
   const { courseId } = useParams();
@@ -18,6 +19,8 @@ function CourseAttendance() {
     cardNumber: "",
     selectedLectureDate: "" 
   });
+  const [notifyingStudents, setNotifyingStudents] = useState(new Set());
+  const [notifiedStudents, setNotifiedStudents] = useState(new Set());
 
   const parseTimestamp = (t) => {
     try {
@@ -33,6 +36,9 @@ function CourseAttendance() {
   };
 
   useEffect(() => {
+    // Initialize EmailJS on component mount
+    initializeEmailJS();
+    
     const q = query(collection(db, "attendance"), where("courseId", "==", courseId));
     const unsub = onSnapshot(q, (snapshot) => {
       const list = snapshot.docs.map((doc) => {
@@ -261,6 +267,76 @@ function CourseAttendance() {
       toast.success("Student record deleted.");
     } catch (error) {
       toast.error("Failed to delete student: " + error.message);
+    }
+  };
+
+  const handleNotifyStudent = async (student) => {
+    console.log('🔔 Notify button clicked for:', student.fullName);
+    
+    // Check if email service is configured
+    if (!isEmailServiceConfigured()) {
+      const errorMsg = "⚠️ Email service not configured!\n\nSteps to fix:\n1. Go to https://emailjs.com\n2. Create account and email service\n3. Update credentials in src/utils/emailService.js\n\nCurrent values are still set to 'YOUR_SERVICE_ID'";
+      toast.error(errorMsg, { autoClose: 8000 });
+      console.error('❌ Email service not configured');
+      return;
+    }
+
+    // Extract student ID from card number (assuming it's 8 digits)
+    const studentId = student.cardNumber || '';
+    
+    if (!studentId || studentId.length !== 8) {
+      toast.error("Invalid student ID format. Card number must be exactly 8 digits.");
+      console.error('❌ Invalid student ID:', studentId);
+      return;
+    }
+
+    // Check if already notified
+    if (notifiedStudents.has(studentId)) {
+      toast.info(`${student.fullName} has already been notified.`);
+      return;
+    }
+
+    // Set loading state
+    setNotifyingStudents(prev => new Set(prev).add(studentId));
+
+    try {
+      // Get instructor info from Firebase Auth or localStorage
+      const currentUser = auth.currentUser;
+      const instructorEmail = currentUser?.email || localStorage.getItem('doctorEmail') || 'instructor@najah.edu';
+      const instructorName = currentUser?.displayName || localStorage.getItem('doctorName') || 'Instructor';
+      const courseName = localStorage.getItem('courseName') || 'your course';
+
+      console.log('📋 Instructor Info:', { instructorName, instructorEmail, courseName });
+
+      // Send email
+      const result = await sendAttendanceNotification({
+        studentName: student.fullName,
+        studentId: studentId,
+        instructorName: instructorName,
+        instructorEmail: instructorEmail,
+        courseName: courseName,
+        attendancePercentage: ((student.attendanceCount / aiInsights.totalSessions) * 100).toFixed(0),
+        sessionsAttended: student.attendanceCount,
+        totalSessions: aiInsights.totalSessions
+      });
+
+      if (result.success) {
+        toast.success(`✅ Notification sent to ${student.fullName} at ${result.studentEmail}`, { autoClose: 5000 });
+        // Mark as notified
+        setNotifiedStudents(prev => new Set(prev).add(studentId));
+      } else {
+        toast.error(`❌ Failed to send: ${result.error}`, { autoClose: 7000 });
+      }
+    } catch (error) {
+      console.error('❌ Exception in handleNotifyStudent:', error);
+      toast.error(`Error: ${error.message}`);
+    } finally {
+      // Remove loading state
+      setNotifyingStudents(prev => {
+        const newSet = new Set(prev);
+        newSet.delete(studentId);
+        return newSet;
+      });
     }
   };
 
@@ -546,17 +622,46 @@ function CourseAttendance() {
                     Students with attendance below 60% threshold
                   </p>
                   <div className={styles.riskList}>
-                    {aiInsights.atRiskStudents.map((student, idx) => (
-                      <div key={idx} className={styles.riskItem}>
-                        <span className={styles.riskName}>{student.fullName}</span>
-                        <span className={styles.riskStats}>
-                          {student.attendanceCount}/{aiInsights.totalSessions} sessions
-                          <span className={styles.riskPercentage}>
-                            ({((student.attendanceCount / aiInsights.totalSessions) * 100).toFixed(0)}%)
-                          </span>
-                        </span>
-                      </div>
-                    ))}
+                    {aiInsights.atRiskStudents.map((student, idx) => {
+                      const studentId = student.cardNumber || '';
+                      const isNotifying = notifyingStudents.has(studentId);
+                      const isNotified = notifiedStudents.has(studentId);
+                      
+                      return (
+                        <div key={idx} className={styles.riskItem}>
+                          <div className={styles.riskInfo}>
+                            <span className={styles.riskName}>{student.fullName}</span>
+                            <span className={styles.riskStats}>
+                              {student.attendanceCount}/{aiInsights.totalSessions} sessions
+                              <span className={styles.riskPercentage}>
+                                ({((student.attendanceCount / aiInsights.totalSessions) * 100).toFixed(0)}%)
+                              </span>
+                            </span>
+                          </div>
+                          <button
+                            className={`${styles.notifyButton} ${isNotified ? styles.notified : ''}`}
+                            onClick={() => handleNotifyStudent(student)}
+                            disabled={isNotifying || isNotified}
+                            title={isNotified ? 'Already notified' : 'Send email notification'}
+                          >
+                            {isNotifying ? (
+                              <>
+                                <span className={styles.spinner}></span>
+                                Sending...
+                              </>
+                            ) : isNotified ? (
+                              <>
+                                ✓ Notified
+                              </>
+                            ) : (
+                              <>
+                                📧 Notify
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}

@@ -236,7 +236,8 @@ function StudentAttendance() {
           platform: navigator.platform,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
         },
-        timestamp: new Date(),
+        time: new Date(),  // Changed from 'timestamp' to 'time' to match CourseAttendance.js
+        timestamp: new Date(),  // Keep for backward compatibility
         registeredDate: new Date().toDateString()
       });
       toast.success("Attendance registered successfully!");
